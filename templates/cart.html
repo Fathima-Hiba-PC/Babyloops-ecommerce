@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BabyLoops Cart
+    </title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:
+            linear-gradient(to bottom,#fff4f8,#ffeef5);
+
+            padding:60px 20px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .cart-container{
+
+            max-width:1000px;
+
+            margin:auto;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:30px;
+
+            box-shadow:
+            0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        /* TITLE */
+
+        .cart-title{
+
+            text-align:center;
+
+            font-size:42px;
+
+            color:#ff5d8f;
+
+            margin-bottom:40px;
+        }
+
+        /* CART ITEM */
+
+        .cart-item{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:30px;
+
+            padding:25px;
+
+            margin-bottom:30px;
+
+            border-radius:25px;
+
+            background:#fff8fb;
+
+            transition:0.4s;
+        }
+
+        .cart-item:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:
+            0 10px 25px rgba(255,93,143,0.15);
+        }
+
+        /* IMAGE */
+
+        .cart-item img{
+
+            width:180px;
+
+            height:180px;
+
+            object-fit:cover;
+
+            border-radius:25px;
+        }
+
+        /* DETAILS */
+
+        .details{
+
+            width:100%;
+        }
+
+        .details h2{
+
+            color:#ff5d8f;
+
+            font-size:30px;
+
+            margin-bottom:15px;
+        }
+
+        .details p{
+
+            color:#555;
+
+            margin-bottom:12px;
+
+            font-size:18px;
+        }
+
+        /* QUANTITY */
+
+        .quantity-box{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:18px;
+
+            margin:20px 0;
+        }
+
+        .qty-btn{
+
+            width:42px;
+
+            height:42px;
+
+            border-radius:50%;
+
+            background:#ff5d8f;
+
+            color:white;
+
+            text-decoration:none;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            font-size:28px;
+
+            transition:0.3s;
+        }
+
+        .qty-btn:hover{
+
+            background:#ff2f73;
+
+            transform:scale(1.08);
+        }
+
+        .qty-number{
+
+            font-size:24px;
+
+            font-weight:600;
+
+            color:#333;
+        }
+
+        /* TOTAL */
+
+        .item-total{
+
+            color:#ff2f73;
+
+            font-size:22px;
+
+            font-weight:700;
+
+            margin-top:10px;
+        }
+
+        /* REMOVE BUTTON */
+
+        .remove-btn{
+
+            display:inline-block;
+
+            margin-top:18px;
+
+            background:#222;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:12px 25px;
+
+            border-radius:40px;
+
+            transition:0.3s;
+        }
+
+        .remove-btn:hover{
+
+            background:#000;
+
+            transform:scale(1.05);
+        }
+
+        /* CART TOTAL */
+
+        .cart-total{
+
+            margin-top:40px;
+
+            text-align:right;
+        }
+
+        .cart-total h1{
+
+            color:#ff5d8f;
+
+            font-size:38px;
+
+            margin-bottom:20px;
+        }
+
+        /* CHECKOUT BUTTON */
+
+        .checkout-btn{
+
+            display:inline-block;
+
+            background:#ff5d8f;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:18px 40px;
+
+            border-radius:50px;
+
+            font-size:18px;
+
+            transition:0.3s;
+        }
+
+        .checkout-btn:hover{
+
+            background:#ff2f73;
+
+            transform:scale(1.05);
+        }
+
+        /* EMPTY CART */
+
+        .empty{
+
+            text-align:center;
+
+            color:#777;
+
+            font-size:22px;
+
+            padding:50px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            .cart-item{
+
+                flex-direction:column;
+
+                text-align:center;
+            }
+
+            .cart-item img{
+
+                width:100%;
+
+                height:280px;
+            }
+
+            .quantity-box{
+
+                justify-content:center;
+            }
+
+            .cart-total{
+
+                text-align:center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="cart-container">
+
+    <h1 class="cart-title">
+
+        Shopping Cart 🛒
+
+    </h1>
+
+    {% if cart_items %}
+
+    {% for item in cart_items %}
+
+    <div class="cart-item">
+
+        <!-- PRODUCT IMAGE -->
+
+        <img src="{{ item.product.image.url }}">
+
+        <!-- DETAILS -->
+
+        <div class="details">
+
+            <h2>
+
+                {{ item.product.name }}
+
+            </h2>
+
+            <p>
+
+                Single Price:
+                ₹{{ item.product.price }}
+
+            </p>
+
+            <!-- QUANTITY -->
+
+            <div class="quantity-box">
+
+                <!-- DECREASE -->
+
+                {% if item.id %}
+
+                <a href="{% url 'decrease_quantity' item.id %}"
+                   class="qty-btn">
+
+                    −
+
+                </a>
+
+                {% endif %}
+
+                <!-- QUANTITY NUMBER -->
+
+                <span class="qty-number">
+
+                    {{ item.quantity }}
+
+                </span>
+
+                <!-- INCREASE -->
+
+                {% if item.product.id %}
+
+                <a href="{% url 'add_to_cart' item.product.id %}"
+                   class="qty-btn">
+
+                    +
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            <!-- TOTAL -->
+
+            <p class="item-total">
+
+                Total:
+                ₹{{ item.total_price }}
+
+            </p>
+
+            <!-- REMOVE -->
+
+            {% if item.id %}
+
+            <a href="{% url 'remove_cart_item' item.id %}"
+               class="remove-btn">
+
+                Remove 🗑️
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <!-- CART TOTAL -->
+
+    <div class="cart-total">
+
+        <h1>
+
+            Grand Total:
+            ₹{{ total }}
+
+        </h1>
+
+        <a href="/address/"
+           class="checkout-btn">
+
+            Checkout 💕
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        Your Cart Is Empty 💔
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // SIMPLE BUTTON ANIMATION
+
+    const buttons =
+    document.querySelectorAll(
+        '.qty-btn, .remove-btn, .checkout-btn'
+    );
+
+    buttons.forEach(button => {
+
+        button.addEventListener(
+
+            'click',
+
+            function(){
+
+                this.style.transform =
+                "scale(0.92)";
+
+                setTimeout(() => {
+
+                    this.style.transform =
+                    "scale(1)";
+
+                },150);
+
+            }
+
+        );
+
+    });
+
+</script>
+
+</body>
+
+</html>

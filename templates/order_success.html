@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BabyLoops Order Success
+    </title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:
+            linear-gradient(to bottom,
+            #fff0f5,
+            #ffe4ec);
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            padding:40px;
+        }
+
+        .container{
+
+            width:900px;
+
+            background:white;
+
+            border-radius:35px;
+
+            overflow:hidden;
+
+            box-shadow:
+            0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        /* TOP SECTION */
+
+        .top{
+
+            background:
+            linear-gradient(to right,
+            #ff8db2,
+            #ff5d8f);
+
+            padding:50px;
+
+            text-align:center;
+
+            color:white;
+        }
+
+        .success-icon{
+
+            width:120px;
+
+            height:120px;
+
+            background:white;
+
+            color:#ff5d8f;
+
+            margin:auto;
+
+            border-radius:50%;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            font-size:55px;
+
+            margin-bottom:25px;
+        }
+
+        .top h1{
+
+            font-size:40px;
+
+            margin-bottom:15px;
+        }
+
+        .top p{
+
+            font-size:18px;
+
+            opacity:0.95;
+        }
+
+        /* CONTENT */
+
+        .content{
+
+            padding:45px;
+        }
+
+        .section-title{
+
+            color:#ff5d8f;
+
+            font-size:24px;
+
+            margin-bottom:25px;
+        }
+
+        /* ORDER DETAILS */
+
+        .details-box{
+
+            background:#fff7fa;
+
+            padding:30px;
+
+            border-radius:25px;
+
+            margin-bottom:30px;
+        }
+
+        .detail{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            margin-bottom:18px;
+
+            font-size:17px;
+        }
+
+        .detail:last-child{
+
+            margin-bottom:0;
+        }
+
+        .label{
+
+            color:#777;
+        }
+
+        .value{
+
+            color:#333;
+
+            font-weight:600;
+        }
+
+        /* PATHWAY */
+
+        .pathway{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            margin:40px 0;
+        }
+
+        .step{
+
+            text-align:center;
+
+            width:100%;
+        }
+
+        .circle{
+
+            width:70px;
+
+            height:70px;
+
+            background:#ff5d8f;
+
+            color:white;
+
+            border-radius:50%;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            margin:auto;
+
+            font-size:28px;
+
+            margin-bottom:15px;
+        }
+
+        .step h3{
+
+            font-size:16px;
+
+            color:#444;
+        }
+
+        .line{
+
+            height:5px;
+
+            width:100%;
+
+            background:#ffd1df;
+
+            margin:0 10px;
+
+            border-radius:20px;
+        }
+
+        /* ADDRESS */
+
+        .address-box{
+
+            background:#fff7fa;
+
+            padding:30px;
+
+            border-radius:25px;
+
+            margin-bottom:35px;
+        }
+
+        .address-box p{
+
+            line-height:32px;
+
+            color:#555;
+
+            font-size:16px;
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+
+            display:flex;
+
+            gap:20px;
+
+            justify-content:center;
+        }
+
+        .btn{
+
+            padding:16px 35px;
+
+            border-radius:50px;
+
+            text-decoration:none;
+
+            font-weight:600;
+
+            transition:0.4s;
+        }
+
+        .home-btn{
+
+            background:#ff5d8f;
+
+            color:white;
+        }
+
+        .track-btn{
+
+            background:#fff0f5;
+
+            color:#ff5d8f;
+        }
+
+        .btn:hover{
+
+            transform:scale(1.05);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:800px){
+
+            .pathway{
+
+                flex-direction:column;
+
+                gap:25px;
+            }
+
+            .line{
+
+                width:5px;
+
+                height:60px;
+            }
+
+            .buttons{
+
+                flex-direction:column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <div class="success-icon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </div>
+
+        <h1>
+            Order Placed Successfully 💕
+        </h1>
+
+        <p>
+            Thank you for shopping with BabyLoops ✨
+        </p>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <!-- ORDER DETAILS -->
+
+        <h2 class="section-title">
+
+            Order Details 🛍️
+
+        </h2>
+
+        <div class="details-box">
+
+            <div class="detail">
+
+                <span class="label">
+                    Order ID
+                </span>
+
+                <span class="value">
+                    #BL2026X245
+                </span>
+
+            </div>
+
+            <div class="detail">
+
+                <span class="label">
+                    Payment Method
+                </span>
+
+                <span class="value">
+                    Credit Card 💳
+                </span>
+
+            </div>
+
+<!--            <div class="detail">-->
+
+<!--    <span class="label">-->
+<!--        Total Paid-->
+<!--    </span>-->
+
+<!--    <span class="value"-->
+<!--          style="-->
+<!--          color:#ff5d8f;-->
+<!--          font-size:28px;-->
+<!--          font-weight:700;">-->
+
+<!--        ₹{{ total }}-->
+
+<!--    </span>-->
+
+<!--</div>-->
+
+            <div class="detail">
+
+                <span class="label">
+                    Delivery Date
+                </span>
+
+                <span class="value">
+                    3 - 5 Working Days
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- ORDER PATHWAY -->
+
+        <h2 class="section-title">
+
+            Order Pathway 🚚
+
+        </h2>
+
+        <div class="pathway">
+
+            <div class="step">
+
+                <div class="circle">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+                <h3>
+                    Order Confirmed
+                </h3>
+
+            </div>
+
+            <div class="line"></div>
+
+            <div class="step">
+
+                <div class="circle">
+
+                    <i class="fa-solid fa-box"></i>
+
+                </div>
+
+                <h3>
+                    Packing
+                </h3>
+
+            </div>
+
+            <div class="line"></div>
+
+            <div class="step">
+
+                <div class="circle">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                </div>
+
+                <h3>
+                    Shipping
+                </h3>
+
+            </div>
+
+            <div class="line"></div>
+
+            <div class="step">
+
+                <div class="circle">
+
+                    <i class="fa-solid fa-house"></i>
+
+                </div>
+
+                <h3>
+                    Delivered
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- ADDRESS -->
+
+        <h2 class="section-title">
+
+            Delivery Address 📍
+
+        </h2>
+
+        <div class="address-box">
+
+            <p>
+
+                {{ user.username }} <br>
+
+                BabyLoops Customer Address <br>
+
+                Calicut, Kerala <br>
+
+                India 🇮🇳 <br>
+
+                PIN : 673001
+
+            </p>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <a href="/"
+               class="btn home-btn">
+
+                Back To Home 🏠
+
+            </a>
+
+            <a href="#"
+               class="btn track-btn">
+
+                Track Order 🚚
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

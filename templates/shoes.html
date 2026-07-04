@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BabyLoops Products</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:
+            linear-gradient(to bottom,#fff4f8,#ffeef5);
+
+            padding:80px 60px;
+        }
+
+/* NAVBAR */
+
+nav{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:95px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 80px;
+
+    z-index:99999;
+
+    box-shadow:
+    0 2px 15px rgba(0,0,0,0.06);
+}
+
+/* LOGO */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+}
+
+.logo i{
+
+    width:60px;
+    height:60px;
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(135deg,#ff8db3,#ff4f87);
+
+    color:white;
+
+    font-size:25px;
+}
+
+.logo h1{
+
+    color:#ff5d8f;
+
+    font-size:42px;
+}
+
+/* MENU */
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:45px;
+}
+
+nav ul li a{
+
+    text-decoration:none;
+
+    color:#333;
+
+    font-size:20px;
+
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ff5d8f;
+}
+
+/* RIGHT */
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+}
+
+/* SEARCH */
+
+.search-box{
+position:relative;
+}
+
+.search-box input{
+
+    width:260px;
+
+    height:52px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+
+    background:#fff2f7;
+
+    padding:0 55px 0 22px;
+}
+.search-box i{
+
+    position:absolute;
+
+    right:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#ff5d8f;
+}
+
+/* LOGIN */
+.login-btn{
+
+    width:56px;
+    height:56px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    background:
+    linear-gradient(135deg,#ff8db3,#ff4f87);
+
+    color:white;
+    font-size:22px;
+}
+
+
+        /* TITLE */
+
+        .title{
+
+            text-align:center;
+
+            margin-bottom:70px;
+        }
+
+        .title h1{
+
+            font-size:60px;
+
+            color:#ff5d8f;
+
+            margin-bottom:15px;
+        }
+
+        .title p{
+
+            color:#666;
+
+            font-size:18px;
+
+            line-height:1.8;
+        }
+
+        /* PRODUCTS GRID */
+
+        .products{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(280px,1fr));
+
+            gap:35px;
+        }
+
+        /* PRODUCT CARD */
+
+        .product-card{
+
+            background:white;
+
+            padding:25px;
+
+            border-radius:30px;
+
+            text-align:center;
+
+            box-shadow:
+            0 12px 30px rgba(0,0,0,0.08);
+
+            transition:0.4s;
+
+            overflow:hidden;
+        }
+
+        /* HOVER */
+
+        .product-card:hover{
+
+            transform:translateY(-12px);
+
+            box-shadow:
+            0 20px 40px rgba(255,93,143,0.2);
+        }
+
+        /* IMAGE */
+
+        .product-card img{
+
+            width:100%;
+
+            height:300px;
+
+            object-fit:cover;
+
+            border-radius:25px;
+
+            margin-bottom:25px;
+        }
+
+        /* PRODUCT NAME */
+
+        .product-card h2{
+
+            color:#ff5d8f;
+
+            font-size:28px;
+
+            margin-bottom:15px;
+        }
+
+        /* PRICE */
+
+        .price{
+
+            font-size:24px;
+
+            font-weight:600;
+
+            color:#444;
+
+            margin-bottom:25px;
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+
+            display:flex;
+
+            justify-content:center;
+
+            gap:15px;
+
+            flex-wrap:wrap;
+        }
+
+        /* BUTTON */
+
+        .btn{
+
+            display:inline-block;
+
+            background:#ff5d8f;
+
+            color:white;
+
+            padding:14px 28px;
+
+            border-radius:40px;
+
+            text-decoration:none;
+
+            transition:0.4s;
+
+            font-size:15px;
+
+            font-weight:500;
+        }
+
+        .btn:hover{
+
+            background:#ff2f73;
+
+            transform:scale(1.05);
+        }
+
+        /* CART BUTTON */
+
+        .cart-btn{
+
+            background:#222;
+        }
+
+        .cart-btn:hover{
+
+            background:#000;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            body{
+                padding:50px 20px;
+            }
+
+            .title h1{
+                font-size:40px;
+            }
+
+            .title p{
+                font-size:16px;
+            }
+
+        }
+
+.product-card{
+    position:relative;
+}
+
+.wishlist{
+
+    position:absolute;
+
+    top:18px;
+
+    right:18px;
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#ff5d8f;
+
+    font-size:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+}
+
+.wishlist:hover{
+
+    background:#ff5d8f;
+
+    color:white;
+
+    transform:scale(1.1);
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-heart"></i>
+
+        <h1>BabyLoops</h1>
+
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'collections' %}">
+                Collections
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'contact' %}">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="nav-right">
+
+        <div class="search-box">
+
+            <input type="text"
+                   >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+        <a href="{% url 'login' %}"
+           class="login-btn">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+    </div>
+
+</nav>
+
+    <!-- TITLE -->
+
+    <div class="title">
+
+        <h1>
+    Baby Shoes 👟
+</h1>
+
+
+        <p>
+            Discover beautiful handmade crochet collections
+            designed with softness and love 💕
+        </p>
+
+    </div>
+
+    <!-- PRODUCTS -->
+
+    <div class="products">
+
+        {% for product in products %}
+
+        <div class="product-card">
+            <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist">
+    <i class="fa-solid fa-heart"></i>
+</a>
+
+            <img src="{{ product.image.url }}">
+
+            <h2>
+                {{ product.name }}
+            </h2>
+
+            <div class="price">
+
+                ₹{{ product.price }}
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <!-- VIEW PRODUCT -->
+
+
+                <a href="{% url 'login' %}"
+   class="btn">
+
+    Buy Now
+
+</a>
+
+                <!-- ADD TO CART -->
+                  {% if user.is_authenticated %}
+
+<a href="{% url 'add_to_cart' product.id %}"
+   class="btn cart-btn">
+
+   Add To Cart 🛒
+
+</a>
+
+{% else %}
+
+<a href="{% url 'login' %}"
+   class="btn cart-btn">
+
+   Add To Cart 🛒
+
+</a>
+
+{% endif %}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+<script>
+
+const wishlistButtons =
+document.querySelectorAll('.wishlist');
+
+wishlistButtons.forEach(button => {
+
+    button.addEventListener('click', function(){
+
+        this.classList.toggle('active');
+
+    });
+
+});
+
+</script>
+</body>
+
+</html>

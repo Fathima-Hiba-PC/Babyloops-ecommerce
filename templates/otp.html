@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OTP Verification</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- ICON -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            background:
+            linear-gradient(to bottom right,#fff1f6,#ffe4ee);
+        }
+
+        /* MAIN BOX */
+
+        .otp-box{
+
+            width:420px;
+
+            background:white;
+
+            padding:50px 40px;
+
+            border-radius:30px;
+
+            text-align:center;
+
+            box-shadow:
+            0 15px 40px rgba(255,93,143,0.18);
+        }
+
+        /* ICON */
+
+        .otp-icon{
+
+            width:90px;
+
+            height:90px;
+
+            margin:auto;
+
+            border-radius:50%;
+
+            background:
+            linear-gradient(135deg,#ff8db3,#ff4f87);
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            margin-bottom:25px;
+        }
+
+        .otp-icon i{
+
+            color:white;
+
+            font-size:38px;
+        }
+
+        /* TITLE */
+
+        h1{
+
+            color:#ff5d8f;
+
+            font-size:36px;
+
+            margin-bottom:12px;
+        }
+
+        /* SUBTEXT */
+
+        .subtext{
+
+            color:#777;
+
+            font-size:15px;
+
+            margin-bottom:35px;
+
+            line-height:1.7;
+        }
+
+        /* ERROR */
+
+        .error{
+
+            background:#ffe5e5;
+
+            color:#ff2d2d;
+
+            padding:12px;
+
+            border-radius:12px;
+
+            margin-bottom:20px;
+
+            font-size:14px;
+        }
+
+        /* INPUT */
+
+        input{
+
+            width:100%;
+
+            height:58px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:50px;
+
+            background:#fff2f7;
+
+            padding:0 25px;
+
+            font-size:17px;
+
+            text-align:center;
+
+            margin-bottom:25px;
+
+            transition:0.3s;
+        }
+
+        input:focus{
+
+            border:2px solid #ff5d8f;
+
+            background:white;
+        }
+
+        /* BUTTON */
+
+        button{
+
+            width:100%;
+
+            height:58px;
+
+            border:none;
+
+            border-radius:50px;
+
+            background:
+            linear-gradient(135deg,#ff8db3,#ff4f87);
+
+            color:white;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:
+            0 10px 20px rgba(255,93,143,0.3);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:500px){
+
+            .otp-box{
+
+                width:90%;
+                padding:40px 25px;
+            }
+
+            h1{
+                font-size:28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="otp-box">
+
+    <!-- ICON -->
+
+    <div class="otp-icon">
+
+        <i class="fa-solid fa-shield-heart"></i>
+
+    </div>
+
+    <!-- TITLE -->
+
+    <h1>
+
+        Enter OTP 💕
+
+    </h1>
+
+    <p class="subtext">
+
+        Please enter the 6 digit OTP sent to your email
+        for secure verification.
+
+    </p>
+
+    <!-- ERROR -->
+
+    {% if error %}
+
+    <div class="error">
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+    <!-- FORM -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="text"
+               name="otp"
+               placeholder="Enter 6 Digit OTP"
+               required>
+
+        <button type="submit">
+
+            Verify OTP
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

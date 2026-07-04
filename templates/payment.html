@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BabyLoops Payment
+    </title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:
+            linear-gradient(to bottom,#fff0f5,#ffe4ec);
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            padding:40px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container{
+
+            width:1200px;
+
+            background:white;
+
+            border-radius:35px;
+
+            overflow:hidden;
+
+            display:flex;
+
+            box-shadow:
+            0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        /* LEFT SIDE */
+
+        .left{
+
+            width:45%;
+
+            background:
+            linear-gradient(to bottom,#ff8db2,#ff5d8f);
+
+            padding:50px;
+
+            color:white;
+
+            position:relative;
+        }
+
+        .logo{
+
+            font-size:42px;
+
+            font-weight:700;
+
+            margin-bottom:40px;
+        }
+
+        .logo span{
+
+            color:#fff0f5;
+        }
+
+        .payment-title{
+
+            font-size:34px;
+
+            margin-bottom:35px;
+        }
+
+        /* CARD ICONS */
+
+        .cards{
+
+            display:flex;
+
+            gap:15px;
+
+            margin-bottom:35px;
+        }
+
+        .card{
+
+            width:70px;
+
+            height:50px;
+
+            background:rgba(255,255,255,0.2);
+
+            border-radius:15px;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            font-size:30px;
+        }
+
+        /* INPUT BOX */
+
+        .input-box{
+
+            margin-bottom:22px;
+        }
+
+        .input-box label{
+
+            display:block;
+
+            margin-bottom:10px;
+
+            font-size:15px;
+        }
+
+        .input-box input{
+
+            width:100%;
+
+            padding:16px;
+
+            border:none;
+
+            border-radius:18px;
+
+            outline:none;
+
+            font-size:15px;
+        }
+
+        .row{
+
+            display:flex;
+
+            gap:20px;
+        }
+
+        .row .input-box{
+
+            width:100%;
+        }
+
+        /* PAY BUTTON */
+
+        .pay-btn{
+
+            width:100%;
+
+            padding:18px;
+
+            margin-top:20px;
+
+            border:none;
+
+            border-radius:50px;
+
+            background:white;
+
+            color:#ff5d8f;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.4s;
+        }
+
+        .pay-btn:hover{
+
+            transform:scale(1.03);
+        }
+
+        /* SUCCESS */
+
+        .success{
+
+            display:none;
+
+            margin-top:25px;
+
+            background:white;
+
+            color:#ff5d8f;
+
+            padding:18px;
+
+            border-radius:18px;
+
+            text-align:center;
+
+            font-weight:600;
+        }
+
+        /* RIGHT SIDE */
+
+        .right{
+
+            width:55%;
+
+            padding:50px;
+
+            background:#fff7fa;
+        }
+
+        .order-title{
+
+            color:#ff5d8f;
+
+            font-size:36px;
+
+            margin-bottom:35px;
+        }
+
+        /* ITEM */
+
+        .item{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            background:white;
+
+            padding:20px;
+
+            border-radius:20px;
+
+            margin-bottom:20px;
+
+            box-shadow:
+            0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .product-name{
+
+            font-size:18px;
+
+            color:#444;
+
+            font-weight:600;
+        }
+
+        .price{
+
+            color:#ff5d8f;
+
+            margin-top:8px;
+
+            font-size:16px;
+        }
+
+        /* REMOVE BUTTON */
+
+        .remove-btn{
+
+            background:#ff4d6d;
+
+            color:white;
+
+            border:none;
+
+            padding:10px 18px;
+
+            border-radius:40px;
+
+            cursor:pointer;
+
+            transition:0.4s;
+        }
+
+        .remove-btn:hover{
+
+            background:#e63956;
+        }
+
+        /* TOTAL */
+
+        .total-box{
+
+            margin-top:35px;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:25px;
+        }
+
+        .total{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            font-size:32px;
+
+            font-weight:700;
+
+            color:#ff5d8f;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1000px){
+
+            .container{
+
+                flex-direction:column;
+            }
+
+            .left,
+            .right{
+
+                width:100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="left">
+
+        <div class="logo">
+
+            Baby<span>Loops</span> 💕
+
+        </div>
+
+        <h1 class="payment-title">
+
+            Payment Details 💳
+
+        </h1>
+
+        <!-- CARD ICONS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fa-brands fa-cc-visa"></i>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-brands fa-cc-mastercard"></i>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-brands fa-cc-paypal"></i>
+
+            </div>
+
+        </div>
+
+        <!-- PAYMENT FORM -->
+
+        <form id="payment-form"
+      method="POST"
+      action="{% url 'order_success' %}">
+
+    {% csrf_token %}
+
+            <div class="input-box">
+
+                <label>
+
+                    Card Holder Name
+
+                </label>
+
+                <input type="text"
+                       placeholder="Enter Name"
+                       required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>
+
+                    Card Number
+
+                </label>
+
+                <input type="text"
+                       placeholder="1234 5678 9012 3456"
+                       required>
+
+            </div>
+
+            <div class="row">
+
+                <div class="input-box">
+
+                    <label>
+
+                        Expiry Date
+
+                    </label>
+
+                    <input type="text"
+                           placeholder="MM/YY"
+                           required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+
+                        CVV
+
+                    </label>
+
+                    <input type="password"
+                           placeholder="***"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- PAY BUTTON -->
+
+            <button class="pay-btn"
+                    id="pay-button">
+
+                Pay ₹{{ total }} 💕
+
+            </button>
+
+        </form>
+
+        <!-- SUCCESS -->
+
+        <div class="success"
+             id="success-message">
+
+            Payment Successful 🎉
+            Your BabyLoops order is confirmed 💕
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right">
+
+        <h1 class="order-title">
+
+            Order Summary 🛍️
+
+        </h1>
+
+        {% for item in cart_items %}
+
+        <div class="item"
+             id="item-{{ item.id }}">
+
+            <div>
+
+                <div class="product-name">
+
+                    {{ item.product.name }}
+
+                    ×
+
+                    {{ item.quantity }}
+
+                </div>
+
+                <div class="price">
+
+                    ₹{{ item.product.price }}
+
+                </div>
+
+            </div>
+
+            <!-- REMOVE -->
+
+            <button class="remove-btn"
+
+                    onclick="removeItem(
+                    'item-{{ item.id }}',
+                    {{ item.product.price }}
+                    )">
+
+                Remove
+
+            </button>
+
+        </div>
+
+        {% endfor %}
+
+        <!-- TOTAL -->
+
+        <div class="total-box">
+
+            <div class="total">
+
+                <span>
+
+                    Total
+
+                </span>
+
+                <span id="total-price">
+
+                    ₹{{ total }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // TOTAL VALUE
+
+    let total = {{ total }};
+
+    // REMOVE FUNCTION
+
+    function removeItem(itemId, price){
+
+        // REMOVE PRODUCT
+
+        document.getElementById(
+            itemId
+        ).remove();
+
+        // DECREASE TOTAL
+
+        total -= price;
+
+        // UPDATE TOTAL
+
+        document.getElementById(
+            'total-price'
+        ).innerText =
+
+        '₹' + total;
+
+        // UPDATE BUTTON
+
+        document.getElementById(
+            'pay-button'
+        ).innerText =
+
+        'Pay ₹' + total + ' 💕';
+
+    }
+
+
+
+</script>
+
+</body>
+
+</html>

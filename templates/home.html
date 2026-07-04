@@ -1,0 +1,2265 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BabyLoops Slider</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CSS FILE -->
+
+
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            overflow-x:hidden;
+        }
+        body{
+
+    overflow-x:hidden;
+
+    margin:0;
+
+    padding:0;
+}
+
+/* NAVBAR */
+
+nav{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 80px;
+
+    background:white;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    z-index:1000;
+
+    box-shadow:
+    0 2px 15px rgba(0,0,0,0.05);
+}
+
+/* HERO SLIDER */
+
+.hero-slider{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    margin-top:110px;
+}
+
+        /* NAVBAR */
+
+        nav{
+
+            width:100%;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 80px;
+
+            background:white;
+
+            position:fixed;
+
+            z-index:1000;
+        }
+
+        nav h1{
+
+<!--            color:#ff5d8f;-->
+            color:#5C4033;
+
+            font-size:40px;
+            font-weight:700;
+        }
+
+        nav ul{
+
+            display:flex;
+            list-style:none;
+        }
+
+        nav ul li{
+            margin-left:30px;
+        }
+
+        nav ul li a{
+
+            text-decoration:none;
+
+            color:#444;
+
+            font-size:18px;
+            font-weight:500;
+        }
+
+        /* NAV RIGHT SIDE */
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+}
+.hero-slider{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    margin-top:100px;
+}
+.hero-slider{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    margin-top:100px;
+}
+
+/* SLIDES */
+
+.slide{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    opacity:0;
+
+    transition:1s;
+}
+
+.slide.active{
+
+    opacity:1;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+
+    max-width:850px;
+
+    padding:20px;
+}
+
+.hero-content h2{
+
+    font-size:80px;
+
+    margin-bottom:20px;
+}
+
+.hero-content p{
+
+    font-size:24px;
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+}
+
+/* BUTTON */
+
+.btn{
+
+    display:inline-block;
+
+    padding:18px 40px;
+
+    background:#ff5d8f;
+
+    color:white;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.btn:hover{
+
+    background:#ff2e6a;
+
+    transform:scale(1.05);
+}
+
+/* DOTS */
+
+.slider-dots{
+
+    position:absolute;
+
+    bottom:40px;
+
+    width:100%;
+
+    text-align:center;
+}
+
+.slider-dots .dot{
+
+    width:13px;
+
+    height:13px;
+
+    background:#ddd;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    margin:0 7px;
+}
+
+.slider-dots .active-dot{
+
+    background:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero-content h2{
+
+        font-size:45px;
+    }
+
+    .hero-content p{
+
+        font-size:18px;
+    }
+
+}
+
+
+/* SEARCH BOX */
+
+.search-box{
+
+    position:relative;
+}
+
+.search-box input{
+
+    width:260px;
+
+    padding:14px 50px 14px 22px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    background:#fff3f8;
+
+    font-size:15px;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 5px 15px rgba(255,93,143,0.08);
+}
+
+.search-box input:focus{
+
+    background:white;
+
+    box-shadow:
+    0 10px 25px rgba(255,93,143,0.18);
+
+    border:2px solid #ff8db3;
+}
+
+/* SEARCH ICON */
+
+.search-box i{
+
+    position:absolute;
+
+    right:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#ff5d8f;
+
+    font-size:16px;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:13px 24px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    background:
+    linear-gradient(135deg,#ff8db3,#ff4f87);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 10px 20px rgba(255,79,135,0.25);
+}
+
+.login-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 15px 30px rgba(255,79,135,0.35);
+}
+
+/* LOGIN ICON */
+
+.login-btn i{
+
+    font-size:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .nav-right{
+
+        width:100%;
+
+        margin-top:20px;
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+    }
+
+    .search-box input{
+
+        width:220px;
+    }
+
+}     top:0;
+
+
+        /* HERO SLIDER */
+
+        .hero-slider{
+
+            position:relative;
+
+            width:100%;
+            height:100vh;
+
+            overflow:hidden;
+        }
+
+        /* SLIDES */
+
+        .slide{
+
+            position:absolute;
+
+            width:100%;
+            height:100%;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            text-align:center;
+
+            color:white;
+
+            opacity:0;
+
+            transition:1s;
+        }
+
+        .slide.active{
+            opacity:1;
+        }
+
+        /* HERO CONTENT */
+
+        .hero-content{
+            max-width:850px;
+            padding:20px;
+        }
+
+        .hero-content h2{
+
+            font-size:80px;
+
+            margin-bottom:20px;
+        }
+
+        .hero-content p{
+
+            font-size:24px;
+
+            line-height:1.8;
+
+            margin-bottom:35px;
+        }
+
+        /* BUTTON */
+
+        .btn{
+
+            display:inline-block;
+
+            padding:18px 40px;
+
+            background:#ff5d8f;
+            color:white;
+
+            border-radius:50px;
+
+            text-decoration:none;
+
+            font-size:20px;
+            font-weight:600;
+
+            transition:0.4s;
+        }
+
+        .btn:hover{
+
+            background:#ff2e6a;
+
+            transform:scale(1.05);
+        }
+
+        /* DOTS */
+
+        .slider-dots{
+
+            position:absolute;
+
+            bottom:40px;
+
+            width:100%;
+
+            text-align:center;
+        }
+
+        .slider-dots .dot{
+
+            width:13px;
+            height:13px;
+
+            background:#ddd;
+
+            border-radius:50%;
+
+            display:inline-block;
+
+            margin:0 7px;
+        }
+
+        .slider-dots .active-dot{
+            background:white;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                padding:20px;
+            }
+
+            nav ul{
+                margin-top:15px;
+            }
+
+            .hero-content h2{
+                font-size:45px;
+            }
+
+            .hero-content p{
+                font-size:18px;
+            }
+
+        }
+
+
+
+        /* SHOP BRAND SECTION */
+
+.brand-section{
+
+    background:linear-gradient(to bottom,#fff9fb,#fff);
+
+    padding:120px 60px;
+
+    text-align:center;
+}
+
+/* TITLE */
+
+.brand-title{
+
+    font-size:58px;
+    font-weight:700;
+
+    color:#222;
+
+    margin-bottom:20px;
+
+    letter-spacing:1px;
+}
+
+/* LOGO */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.logo i{
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+    linear-gradient(135deg,#ff7ba5,#ff4f87);
+
+    color:white;
+
+    font-size:24px;
+
+    box-shadow:
+    0 8px 20px rgba(255,79,135,0.3);
+}
+
+.logo h1{
+
+    color:#ff5d8f;
+
+    font-size:40px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+}
+
+
+/* SUB TITLE */
+
+.brand-subtitle{
+
+    font-size:18px;
+
+    color:#777;
+
+    margin-bottom:80px;
+
+    line-height:1.8;
+}
+
+/* BRAND GRID */
+
+.brand-logos{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:35px;
+}
+
+/* CARD */
+
+.brand-card{
+
+    background:white;
+
+    padding:45px 30px;
+
+    border-radius:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+
+    transition:0.4s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* HOVER */
+
+.brand-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 20px 40px rgba(255,93,143,0.18);
+}
+
+/* ICON */
+
+.brand-card img{
+
+    width:90px;
+    height:90px;
+
+    object-fit:contain;
+
+    margin-bottom:30px;
+}
+
+/* HEADING */
+
+.brand-card h2{
+
+    font-size:28px;
+    font-weight:600;
+
+    color:#333;
+
+    margin-bottom:15px;
+}
+
+/* TEXT */
+
+.brand-card p{
+
+    font-size:16px;
+
+    color:#777;
+
+    line-height:1.8;
+}
+
+/* PINK TOP BORDER */
+
+.brand-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:6px;
+
+    background:#ff5d8f;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .brand-section{
+        padding:80px 20px;
+    }
+
+    .brand-title{
+        font-size:40px;
+    }
+
+    .brand-subtitle{
+        font-size:16px;
+    }
+
+    .brand-card{
+        padding:35px 20px;
+    }
+
+}
+        /* FEATURES SECTION */
+
+.features{
+
+    width:100%;
+
+    padding:100px 60px;
+
+    background:
+    linear-gradient(135deg,#ffe4ec,#ffd6e5,#ffc4da);
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:30px;
+}
+
+/* FEATURE CARD */
+
+.feature-box{
+
+    background:rgba(255,255,255,0.45);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.35);
+
+    border-radius:35px;
+
+    padding:55px 35px;
+
+    text-align:center;
+
+    transition:0.4s;
+
+    box-shadow:0 10px 30px rgba(255,105,150,0.12);
+}
+
+/* HOVER */
+
+.feature-box:hover{
+
+    transform:translateY(-12px);
+
+    background:white;
+
+    box-shadow:0 20px 40px rgba(255,105,150,0.2);
+}
+
+/* ICON */
+
+.feature-box i{
+
+    width:90px;
+    height:90px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:auto;
+    margin-bottom:30px;
+
+    font-size:34px;
+
+    background:linear-gradient(135deg,#ff7ba5,#ff4f87);
+
+    color:white;
+
+    box-shadow:0 10px 25px rgba(255,79,135,0.3);
+}
+
+/* TITLE */
+
+.feature-box h2{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#2b2b2b;
+
+    margin-bottom:18px;
+
+    line-height:1.4;
+}
+
+/* TEXT */
+
+.feature-box p{
+
+    font-size:17px;
+
+    color:#666;
+
+    line-height:1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .features{
+        padding:70px 20px;
+    }
+
+    .feature-box{
+        padding:45px 25px;
+    }
+
+    .feature-box h2{
+        font-size:24px;
+    }
+
+    .feature-box p{
+        font-size:15px;
+    }
+
+}
+
+/* MAIN SECTION */
+
+.review-footer{
+
+    background:
+    linear-gradient(135deg,#fff1f5,#ffe4ec,#ffdbe8);
+
+    padding:120px 60px 0;
+}
+
+/* TITLE */
+
+.review-title{
+
+    text-align:center;
+
+    margin-bottom:80px;
+}
+
+.review-title h1{
+
+    font-size:58px;
+
+    color:#2b2b2b;
+
+    margin-bottom:18px;
+}
+
+.review-title p{
+
+    font-size:18px;
+
+    color:#666;
+
+    line-height:1.8;
+
+    max-width:700px;
+
+    margin:auto;
+}
+
+/* REVIEW GRID */
+
+.review-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:35px;
+}
+
+/* REVIEW CARD */
+
+.review-card{
+
+    background:rgba(255,255,255,0.65);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:35px;
+
+    padding:45px 35px;
+
+    box-shadow:0 15px 35px rgba(255,105,150,0.12);
+
+    transition:0.4s;
+}
+
+.review-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 22px 45px rgba(255,105,150,0.2);
+}
+
+/* PROFILE */
+
+.profile{
+
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:25px;
+}
+
+.profile img{
+
+    width:75px;
+    height:75px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #ffd2e1;
+}
+
+.profile h3{
+
+    font-size:24px;
+
+    color:#2b2b2b;
+
+    margin-bottom:5px;
+}
+
+/* STARS */
+
+.stars{
+
+    color:#ff4f87;
+
+    font-size:15px;
+}
+
+/* REVIEW TEXT */
+
+.review-card p{
+
+    font-size:17px;
+
+    color:#666;
+
+    line-height:1.9;
+}
+
+/* BOTTOM INFO */
+
+.bottom-info{
+
+    margin-top:100px;
+
+    text-align:center;
+
+    background:white;
+
+    border-radius:40px;
+
+    padding:70px 50px;
+
+    box-shadow:0 18px 40px rgba(255,105,150,0.12);
+}
+
+.bottom-info h2{
+
+    font-size:50px;
+
+    color:#2b2b2b;
+
+    margin-bottom:20px;
+}
+
+.bottom-info p{
+
+    max-width:850px;
+
+    margin:auto;
+
+    font-size:18px;
+
+    line-height:2;
+
+    color:#666;
+}
+
+.bottom-info span{
+
+    color:#ff4f87;
+
+    font-weight:600;
+}
+
+/* FOOTER */
+
+footer{
+
+    margin-top:120px;
+
+    background:#1f1f1f;
+
+    color:white;
+
+    padding:90px 60px 35px;
+}
+
+/* FOOTER GRID */
+
+.footer-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:50px;
+
+    margin-bottom:60px;
+}
+
+/* LOGO */
+
+.footer-logo h1{
+
+    font-size:48px;
+
+    color:#ff7ba5;
+
+    margin-bottom:20px;
+}
+
+.footer-logo p{
+
+    color:#d5d5d5;
+
+    line-height:1.9;
+}
+
+/* LINKS */
+
+.footer-links h2,
+.footer-contact h2,
+.footer-social h2{
+
+    font-size:28px;
+
+    margin-bottom:25px;
+}
+
+.footer-links a,
+.footer-contact p{
+
+    display:block;
+
+    color:#d5d5d5;
+
+    text-decoration:none;
+
+    margin-bottom:15px;
+
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+
+    color:#ff7ba5;
+
+    transform:translateX(5px);
+}
+
+/* SOCIAL */
+
+.social-icons{
+
+    display:flex;
+
+    gap:16px;
+}
+
+.social-icons i{
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#ff4f87;
+
+    color:white;
+
+    font-size:20px;
+
+    transition:0.4s;
+}
+
+.social-icons i:hover{
+
+    transform:translateY(-6px);
+
+    background:#ff7ba5;
+}
+
+/* COPYRIGHT */
+
+.copyright{
+
+    border-top:1px solid rgba(255,255,255,0.1);
+
+    padding-top:28px;
+
+    text-align:center;
+
+    color:#d5d5d5;
+
+    font-size:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .review-footer{
+        padding:80px 20px 0;
+    }
+
+    .review-title h1{
+        font-size:40px;
+    }
+
+    .bottom-info{
+        padding:50px 25px;
+    }
+
+    .bottom-info h2{
+        font-size:34px;
+    }
+
+    footer{
+        padding:70px 25px 30px;
+    }
+
+}
+        /* PROFILE MENU */
+
+.profile-menu{
+
+    position:relative;
+}
+
+/* MENU BUTTON */
+
+.menu-icon{
+
+    width:55px;
+    height:55px;
+
+    background:
+    linear-gradient(135deg,#ff8db3,#ff4f87);
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.menu-icon:hover{
+
+    transform:scale(1.08);
+
+    background:#ff2f73;
+}
+
+/* HIDE CHECKBOX */
+
+#menu-toggle{
+
+    display:none;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    right:-330px;
+
+    width:320px;
+
+    height:100vh;
+
+    background:white;
+
+    padding:40px 25px;
+
+    box-shadow:
+    -5px 0 30px rgba(0,0,0,0.1);
+
+    transition:0.4s;
+
+    z-index:999999;
+}
+
+/* OPEN SIDEBAR */
+
+#menu-toggle:checked ~ .sidebar{
+
+    right:0;
+}
+
+/* PROFILE TOP */
+
+.profile-top{
+
+    text-align:center;
+
+    margin-bottom:40px;
+}
+
+.profile-img{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(135deg,#ff8db3,#ff4f87);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:38px;
+
+    margin-bottom:18px;
+}
+
+.profile-top h2{
+
+    color:#ff5d8f;
+
+    margin-bottom:8px;
+}
+
+.profile-top p{
+
+    color:#777;
+
+    font-size:14px;
+}
+
+/* MENU LINKS */
+
+.sidebar a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    text-decoration:none;
+
+    color:#444;
+
+    padding:16px 20px;
+
+    border-radius:18px;
+
+    margin-bottom:15px;
+
+    transition:0.3s;
+
+    font-size:17px;
+}
+
+.sidebar a:hover{
+
+    background:#fff0f5;
+
+    color:#ff5d8f;
+
+    transform:translateX(5px);
+}
+
+.sidebar a i{
+
+    font-size:20px;
+}
+.email-link{
+
+    text-decoration:none;
+
+    color:#666;
+
+    transition:0.3s;
+}
+
+.email-link:hover{
+
+    color:#ff5d8f;
+}
+        /* SEARCH BAR */
+
+.search-box{
+
+    display:flex;
+
+    align-items:center;
+
+    background:#fff0f5;
+
+    border-radius:40px;
+
+    overflow:hidden;
+
+    padding:5px 10px;
+}
+
+.search-box input{
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    padding:12px;
+
+    width:220px;
+
+    font-size:15px;
+}
+
+.search-box button{
+
+    border:none;
+
+    background:#ff5d8f;
+
+    color:white;
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.search-box button:hover{
+
+    background:#ff2f73;
+
+    transform:scale(1.05);
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+        <div class="logo">
+
+    <i class="fa-solid fa-heart"></i>
+
+    <h1>BabyLoops</h1>
+
+</div>
+
+
+
+<ul>
+
+    <li>
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+    </li>
+
+
+    <li>
+        <a href="{% url 'collections' %}">
+            Collections
+        </a>
+    </li>
+
+
+
+    <li>
+        <a href="{% url 'contact' %}">
+            Contact
+        </a>
+    </li>
+
+</ul>
+
+        <!-- NAV RIGHT SIDE -->
+<!-- PROFILE SIDEBAR -->
+
+<div class="profile-menu">
+
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="menu-icon">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </label>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <!-- TOP PROFILE -->
+
+        <div class="profile-top">
+
+            <div class="profile-img">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+            <h2>
+
+                BabyLoops 💕
+
+            </h2>
+
+            <p>
+
+                {{ request.user.email }}
+
+            </p>
+
+        </div>
+
+        <!-- MENU ITEMS -->
+
+        <a href="{% url 'home' %}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Home
+
+        </a>
+
+        <a href="{% url 'wishlist' %}">
+
+            <i class="fa-solid fa-heart"></i>
+
+            Wishlist
+
+        </a>
+
+        <a href="{% url 'cart' %}">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Cart
+
+        </a>
+
+        <a href="{% url 'address' %}">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            Address
+
+        </a>
+
+        <a href="#">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            Orders
+
+        </a>
+
+        <a href="{% url 'login' %}">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+<div class="nav-right">
+
+    <!-- SEARCH BAR -->
+
+
+
+    <form action="{% url 'search' %}"
+      method="GET"
+      class="search-box">
+
+    <input type="text"
+           name="q"
+           placeholder="Search products...">
+
+    <button type="submit">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </button>
+
+</form>
+
+    <!-- LOGIN ACCOUNT -->
+
+    <a href="{% url 'login' %}" class="login-btn">
+
+        <i class="fa-regular fa-user"></i>
+
+
+    </a>
+
+</div>
+
+    </nav>
+
+    <!-- HERO SLIDER -->
+
+    <section class="hero-slider">
+
+        <!-- SLIDE 1 -->
+
+        <div class="slide active"
+
+        style="background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('{% static "images/covercrochet.jpg" %}') center/cover;">
+
+            <div class="hero-content">
+
+                <h2>Tiny Little Smiles 🌸</h2>
+
+                <p>
+                    Luxury crochet baby dresses, shoes,
+                    accessories and handmade crochet collections.
+                </p>
+
+                <a href="{% url 'collections' %}" class="btn">
+                    Explore Collection
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 2 -->
+
+        <div class="slide"
+
+        style="background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('{% static "images/crochetbag1.jpg" %}') center/cover;">
+
+            <div class="hero-content">
+
+                <h2>Handmade With Love 🧶</h2>
+
+                <p>
+                    Crochet bag collections made with Elegant and love.
+                </p>
+
+                <a href="{% url 'collections' %}" class="btn">
+                    Explore Collection
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 3 -->
+
+        <div class="slide"
+
+        style="background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('{% static "images/hairband.jpg" %}') center/cover;">
+
+            <div class="hero-content">
+
+                <h2>Beautiful Baby Fashion ✨</h2>
+
+                <p>
+                    Crochet dresses, shoes and accessories for little stars.
+                </p>
+
+                <a href="{% url 'collections' %}" class="btn">
+                    Explore Collection
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 4 -->
+
+        <div class="slide"
+
+        style="background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('{% static "images/crochetasse.jpg" %}') center/cover;">
+
+            <div class="hero-content">
+
+                <h2>Made For Cute Moments 💕</h2>
+
+                <p>
+                    Premium handmade crochet outfits for babies.
+                </p>
+
+                <a href="{% url 'collections' %}" class="btn">
+                    Explore Collection
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DOTS -->
+
+        <div class="slider-dots">
+
+            <span class="dot active-dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+
+        </div>
+
+    </section>
+
+    <!-- SHOP BRAND SECTION -->
+
+<section class="brand-section">
+
+    <!-- TITLE -->
+
+    <h1 class="brand-title">
+        Shop by Brand
+    </h1>
+
+    <!-- SUB TITLE -->
+
+    <p class="brand-subtitle">
+        Discover premium handmade crochet collections made with love ✨
+    </p>
+
+    <!-- BRAND CARDS -->
+
+    <div class="brand-logos">
+
+        <!-- BRAND 1 -->
+
+        <div class="brand-card">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/869/869636.png">
+
+            <h2>Crochet Dresses</h2>
+
+            <p>
+                Soft handmade baby crochet dresses for tiny smiles.
+            </p>
+
+        </div>
+
+        <!-- BRAND 2 -->
+
+        <div class="brand-card">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3082/3082037.png">
+
+            <h2>Baby Shoes</h2>
+
+            <p>
+                Comfortable crochet shoes designed with love.
+            </p>
+
+        </div>
+
+        <!-- BRAND 3 -->
+
+        <div class="brand-card">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+
+            <h2>Headbands</h2>
+
+            <p>
+                Cute handmade crochet accessories for babies.
+            </p>
+
+        </div>
+
+        <!-- BRAND 4 -->
+
+        <div class="brand-card">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+
+            <h2>Baby Sets</h2>
+
+            <p>
+                Beautiful matching crochet collections and sets.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features">
+
+        <!-- CARD 1 -->
+
+        <div class="feature-box">
+
+            <i class="fa-regular fa-heart"></i>
+
+            <h2>
+                Handmade <br>
+                With Love
+            </h2>
+
+            <p>
+                Beautiful crochet collections crafted carefully for tiny little smiles.
+            </p>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="feature-box">
+
+            <i class="fa-solid fa-truck-fast"></i>
+
+            <h2>
+                Fast <br>
+                Delivery
+            </h2>
+
+            <p>
+                Quick and secure shipping for all your handmade crochet orders.
+            </p>
+
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div class="feature-box">
+
+            <i class="fa-solid fa-award"></i>
+
+            <h2>
+                Premium <br>
+                Quality
+            </h2>
+
+            <p>
+                Soft premium yarn and elegant finishing for every product.
+            </p>
+
+        </div>
+
+        <!-- CARD 4 -->
+
+        <div class="feature-box">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            <h2>
+                Easy Return <br>
+                & Exchange
+            </h2>
+
+            <p>
+                Hassle-free return and exchange support for a happy shopping experience.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="review-footer">
+
+        <!-- TITLE -->
+
+        <div class="review-title">
+
+            <h1>
+                Loved By Happy Moms 💕
+            </h1>
+
+            <p>
+                Elegant handmade crochet collections crafted with softness,
+                premium quality and modern aesthetics.
+            </p>
+
+        </div>
+
+        <!-- REVIEW CARDS -->
+
+        <div class="review-container">
+
+            <!-- CARD 1 -->
+
+            <div class="review-card">
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/150?img=32">
+
+                    <div>
+
+                        <h3>Amelia</h3>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    The crochet dress quality is absolutely beautiful.
+                    Super soft yarn and elegant finishing ✨
+                </p>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="review-card">
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/150?img=47">
+
+                    <div>
+
+                        <h3>Olivia</h3>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    Beautiful handmade collections with premium quality.
+                    Fast delivery and lovely packaging 💗
+                </p>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="review-card">
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/150?img=12">
+
+                    <div>
+
+                        <h3>Sophia</h3>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    BabyLoops designs are so aesthetic and elegant.
+                    Handmade with true love and care 🌸
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- BOTTOM INFO -->
+
+        <div class="bottom-info">
+
+            <h2>
+                Made For Tiny Little Smiles 🌷
+            </h2>
+
+            <p>
+                <span>BabyLoops</span>
+                creates luxury crochet dresses, baby shoes, accessories,
+                gift collections and handmade outfits designed with timeless
+                beauty and modern aesthetics.
+            </p>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="footer-container">
+
+                <!-- LOGO -->
+
+                <div class="footer-logo">
+
+                    <h1>BabyLoops</h1>
+
+                    <p>
+                        Elegant crochet collections handmade with love,
+                        softness and premium quality.
+                    </p>
+
+                </div>
+
+                <!-- LINKS -->
+
+                <div class="footer-links">
+
+                    <h2>Quick Links</h2>
+
+                    <a href="{% url 'home' %}">Home</a>
+
+                    <a href="{% url 'collections' %}">Collections</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+
+                </div>
+
+                <!-- CONTACT -->
+
+                <div class="footer-contact">
+
+                    <h2>Contact</h2>
+
+                    <p>
+
+    <a href="mailto:babyloops@gmail.com"
+       class="email-link">
+
+       fathimahibapc@gmail.com
+
+    </a>
+
+</p>
+                    <p>+91 98765 43210</p>
+                    <p>Kerala, India</p>
+
+                </div>
+
+                <!-- SOCIAL -->
+
+                <div class="footer-social">
+
+                    <h2>Follow Us</h2>
+
+                    <div class="social-icons">
+
+                                        <a href="https://www.instagram.com/"
+                   target="_blank">
+
+                    <i class="fab fa-instagram"></i>
+
+                </a>
+
+                        <!-- FACEBOOK -->
+
+                <a href="https://www.facebook.com/"
+                   target="_blank">
+
+                    <i class="fab fa-facebook-f"></i>
+
+                </a>
+                        <!-- PINTEREST -->
+
+                <a href="https://www.pinterest.com/"
+                   target="_blank">
+
+                    <i class="fab fa-pinterest-p"></i>
+
+                </a>
+                        <!-- WHATSAPP -->
+
+                <a href="https://wa.me/919876543210"
+                   target="_blank">
+
+                    <i class="fab fa-whatsapp"></i>
+
+                </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COPYRIGHT -->
+
+            <div class="copyright">
+
+                © 2026 BabyLoops Crochet Boutique |
+                Handmade With Love 🧶
+
+            </div>
+
+        </footer>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+
+
+<script>
+
+/* SLIDER */
+
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+
+let currentSlide = 0;
+
+function showSlide(index){
+
+    slides.forEach((slide)=>{
+        slide.classList.remove('active');
+    });
+
+    dots.forEach((dot)=>{
+        dot.classList.remove('active-dot');
+    });
+
+    slides[index].classList.add('active');
+
+    dots[index].classList.add('active-dot');
+}
+
+function nextSlide(){
+
+    currentSlide++;
+
+    if(currentSlide >= slides.length){
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+}
+
+/* FIRST SLIDE */
+
+showSlide(currentSlide);
+
+/* AUTO MOVE */
+
+setInterval(nextSlide, 4000);
+
+
+/* DOT CLICK */
+
+dots.forEach((dot,index)=>{
+
+    dot.addEventListener('click', ()=>{
+
+        currentSlide = index;
+
+        showSlide(currentSlide);
+
+    });
+
+});
+
+
+/* SEARCH */
+
+const searchInput = document.getElementById("searchInput");
+
+
+/* SEARCH REDIRECT */
+
+searchInput.addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+
+        let searchValue =
+        searchInput.value.toLowerCase();
+
+        if(
+            searchValue.includes("dress") ||
+            searchValue.includes("dresses")
+        ){
+
+            window.location.href = "/dresses/";
+        }
+
+        else if(
+            searchValue.includes("shoe") ||
+            searchValue.includes("shoes")
+        ){
+
+            window.location.href = "/shoes/";
+        }
+
+        else if(
+            searchValue.includes("headband") ||
+            searchValue.includes("headbands")
+        ){
+
+            window.location.href = "/headbands/";
+        }
+
+        else{
+
+            alert("No product found");
+        }
+
+    }
+
+});
+
+</script>
+
+
+
+
+
+
+
+</body>
+</html>

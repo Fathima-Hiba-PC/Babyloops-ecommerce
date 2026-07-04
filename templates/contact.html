@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BabyLoops Contact</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONS -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:
+            linear-gradient(135deg,#fff7fb,#ffe9f3);
+
+            overflow-x:hidden;
+        }
+
+        /* NAVBAR */
+
+        nav{
+
+            width:100%;
+
+            padding:22px 90px;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            position:fixed;
+
+            top:0;
+
+            z-index:1000;
+
+            background:rgba(255,255,255,0.85);
+
+            backdrop-filter:blur(15px);
+
+            box-shadow:
+            0 8px 25px rgba(0,0,0,0.05);
+        }
+
+        /* LOGO */
+
+        .logo{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:15px;
+        }
+
+        .logo-icon{
+
+            width:60px;
+
+            height:60px;
+
+            border-radius:50%;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            background:
+            linear-gradient(135deg,#ff8db3,#ff4f87);
+
+            color:white;
+
+            font-size:26px;
+
+            box-shadow:
+            0 10px 20px rgba(255,79,135,0.25);
+        }
+
+        .logo h1{
+
+            color:#ff4f87;
+
+            font-size:38px;
+
+            font-weight:800;
+        }
+
+        nav ul{
+
+            display:flex;
+
+            list-style:none;
+
+            gap:35px;
+        }
+
+        nav ul li a{
+
+            text-decoration:none;
+
+            color:#444;
+
+            font-size:17px;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+
+            color:#ff4f87;
+        }
+
+        /* HERO */
+
+        .hero{
+
+            width:100%;
+
+            height:520px;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+            url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f')
+            center/cover;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            text-align:center;
+
+            color:white;
+
+            position:relative;
+        }
+
+        .hero::after{
+
+            content:'';
+
+            position:absolute;
+
+            bottom:-1px;
+
+            left:0;
+
+            width:100%;
+
+            height:120px;
+
+            background:white;
+
+            border-radius:
+            100% 100% 0 0;
+        }
+
+        .hero-content{
+
+            position:relative;
+
+            z-index:2;
+        }
+
+        .hero h1{
+
+            font-size:85px;
+
+            font-weight:800;
+
+            margin-bottom:20px;
+
+            text-shadow:
+            0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .hero p{
+
+            font-size:22px;
+
+            line-height:1.8;
+        }
+
+        /* CONTACT */
+
+        .contact-section{
+
+            padding:120px 90px 100px;
+        }
+
+        .contact-wrapper{
+
+            display:grid;
+
+            grid-template-columns:1fr 1fr;
+
+            gap:45px;
+        }
+
+        /* LEFT */
+
+        .contact-form{
+
+            background:white;
+
+            padding:55px;
+
+            border-radius:40px;
+
+            position:relative;
+
+            overflow:hidden;
+
+            box-shadow:
+            0 20px 50px rgba(255,79,135,0.12);
+        }
+
+        .contact-form::before{
+
+            content:'';
+
+            position:absolute;
+
+            top:-120px;
+
+            right:-120px;
+
+            width:250px;
+
+            height:250px;
+
+            background:
+            linear-gradient(135deg,#ffb6cc,#ff5d8f);
+
+            border-radius:50%;
+
+            opacity:0.12;
+        }
+
+        .contact-form h2{
+
+            color:#ff4f87;
+
+            font-size:48px;
+
+            margin-bottom:15px;
+        }
+
+        .contact-form p{
+
+            color:#666;
+
+            line-height:1.9;
+
+            margin-bottom:40px;
+
+            font-size:16px;
+        }
+
+        /* INPUTS */
+
+        .input-group{
+
+            margin-bottom:25px;
+        }
+
+        .input-group input,
+        .input-group textarea{
+
+            width:100%;
+
+            padding:20px 25px;
+
+            border:none;
+
+            outline:none;
+
+            background:#fff3f8;
+
+            border-radius:20px;
+
+            font-size:16px;
+
+            color:#444;
+
+            transition:0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus{
+
+            background:white;
+
+            border:2px solid #ff7ba5;
+
+            box-shadow:
+            0 10px 25px rgba(255,123,165,0.15);
+        }
+
+        .input-group textarea{
+
+            height:180px;
+
+            resize:none;
+        }
+
+        /* BUTTON */
+
+        .btn{
+
+            border:none;
+
+            padding:18px 45px;
+
+            border-radius:50px;
+
+            background:
+            linear-gradient(135deg,#ff8db3,#ff4f87);
+
+            color:white;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.4s;
+
+            box-shadow:
+            0 12px 25px rgba(255,79,135,0.25);
+        }
+
+        .btn:hover{
+
+            transform:translateY(-6px);
+
+            box-shadow:
+            0 20px 35px rgba(255,79,135,0.35);
+        }
+
+        /* RIGHT */
+
+        .contact-info{
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:30px;
+        }
+
+        /* CARD */
+
+        .info-card{
+
+            background:white;
+
+            padding:35px;
+
+            border-radius:35px;
+
+            display:flex;
+
+            gap:25px;
+
+            align-items:flex-start;
+
+            transition:0.4s;
+
+            box-shadow:
+            0 15px 40px rgba(255,79,135,0.1);
+        }
+
+        .info-card:hover{
+
+            transform:translateY(-8px);
+        }
+
+        .info-icon{
+
+            min-width:70px;
+
+            height:70px;
+
+            border-radius:25px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            background:
+            linear-gradient(135deg,#ff8db3,#ff4f87);
+
+            color:white;
+
+            font-size:28px;
+
+            box-shadow:
+            0 10px 25px rgba(255,79,135,0.25);
+        }
+
+        .info-text h3{
+
+            color:#222;
+
+            font-size:28px;
+
+            margin-bottom:10px;
+        }
+
+        .info-text p{
+
+            color:#666;
+
+            line-height:1.9;
+
+            font-size:16px;
+        }
+
+        /* MAP */
+
+        .map{
+
+            margin-top:10px;
+
+            overflow:hidden;
+
+            border-radius:35px;
+
+            box-shadow:
+            0 15px 40px rgba(255,79,135,0.1);
+        }
+
+        .map iframe{
+
+            width:100%;
+
+            height:300px;
+
+            border:none;
+        }
+
+        /* FOOTER */
+
+        footer{
+
+            background:#1f1f1f;
+
+            padding:35px;
+
+            text-align:center;
+
+            color:white;
+
+            font-size:17px;
+        }
+
+        footer span{
+
+            color:#ff7ba5;
+        }
+
+        /* FLOATING HEARTS */
+
+        .heart{
+
+            position:absolute;
+
+            color:#ff8db3;
+
+            animation:float 6s infinite linear;
+        }
+
+        .heart1{
+
+            top:120px;
+            left:80px;
+
+            font-size:25px;
+        }
+
+        .heart2{
+
+            top:200px;
+            right:120px;
+
+            font-size:35px;
+        }
+
+        .heart3{
+
+            bottom:80px;
+            left:200px;
+
+            font-size:30px;
+        }
+
+        @keyframes float{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-18px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:950px){
+
+            nav{
+
+                padding:20px;
+                flex-direction:column;
+            }
+
+            nav ul{
+
+                margin-top:20px;
+
+                flex-wrap:wrap;
+
+                justify-content:center;
+            }
+
+            .hero h1{
+
+                font-size:50px;
+            }
+
+            .contact-section{
+
+                padding:70px 20px;
+            }
+
+            .contact-wrapper{
+
+                grid-template-columns:1fr;
+            }
+
+            .contact-form{
+
+                padding:35px 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- FLOATING HEARTS -->
+
+    <i class="fa-solid fa-heart heart heart1"></i>
+
+    <i class="fa-solid fa-heart heart heart2"></i>
+
+    <i class="fa-solid fa-heart heart heart3"></i>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-heart"></i>
+
+            </div>
+
+            <h1>BabyLoops</h1>
+
+        </div>
+
+        <ul>
+
+            <li><a href="#">Home</a></li>
+
+            <li><a href="#">Collections</a></li>
+
+            <li><a href="#">Shop</a></li>
+
+            <li><a href="#">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Contact Us ✨
+            </h1>
+
+            <p>
+                Handmade crochet collections designed with elegance,
+                softness and endless love 💕
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact-section">
+
+        <div class="contact-wrapper">
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form">
+
+                <h2>
+                    Write Us
+                </h2>
+
+                <p>
+                    Have questions about our crochet baby collections?
+                    Send us a message and BabyLoops will contact you soon 💌
+                </p>
+
+                <form id="contactForm">
+
+                    <div class="input-group">
+
+                        <input type="text"
+                               placeholder="Your Name">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <input type="email"
+                               placeholder="Your Email">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <input type="text"
+                               placeholder="Phone Number">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <textarea
+                        placeholder="Write Your Message"></textarea>
+
+                    </div>
+
+                    <button class="btn">
+
+                        Send Message
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- CONTACT INFO -->
+
+            <div class="contact-info">
+
+                <!-- ADDRESS -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                    </div>
+
+                    <div class="info-text">
+
+                        <h3>
+                            Address
+                        </h3>
+
+                        <p>
+                            BabyLoops Crochet Boutique <br>
+                            Kozhikode, Kerala, India
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </div>
+
+                    <div class="info-text">
+
+                        <h3>
+                            Email
+                        </h3>
+
+                        <p>
+                            babyloops@gmail.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                    </div>
+
+                    <div class="info-text">
+
+                        <h3>
+                            Phone
+                        </h3>
+
+                        <p>
+                            +91 98765 43210
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- MAP -->
+
+                <div class="map">
+
+                    <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3913.9130152428815!2d75.78041!3d11.258753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba65938f1d57f3b%3A0x2cbf7b1a63f7e3f5!2sKozhikode!5e0!3m2!1sen!2sin!4v1716373227825!5m2!1sen!2sin">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 <span>BabyLoops</span> |
+        Handmade With Love 🧶
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            alert("💕 Thank You! Your message has been sent successfully.");
+
+        });
+
+    </script>
+
+</body>
+
+</html>
